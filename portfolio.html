@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio - Work</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: hsl(222, 47%, 11%);
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            padding: 0 30px;
+        }
+
+        header {
+            background: hsl(222, 47%, 11%);
+            padding: 20px 5vw;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 24px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #00ffd5;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            color: #fff;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        nav {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+            width: 100%;
+            margin-top: -20px;
+        }
+
+        nav a {
+            color: #ccc;
+            text-decoration: none;
+            font-weight: 300;
+            transition: color 0.3s;
+            text-align: center;
+
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #00ffd5;
+        }
+
+        nav.active {
+            display: flex;
+        }
+
+        @media (min-width: 768px) {
+            .menu-toggle {
+                display: none;
+            }
+
+            nav {
+                flex-direction: row;
+                justify-content: flex-end;
+                width: auto;
+
+            }
+
+            .navbar {
+                flex-direction: row;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+            }
+
+            nav.active {
+                display: flex;
+            }
+        }
+
+        button {
+            align-self: flex-start;
+            padding: 12px 30px;
+            background: #00ffd5;
+            color: #000;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 12px #00ffd5;
+        }
+
+        button:hover {
+            background: #00fff2;
+            box-shadow: 0 0 20px #00ffd5, 0 0 40px #00ffd5;
+            transform: translateY(-2px) scale(1.05);
+            cursor: pointer;
+        }
+
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .left,
+            .right {
+                flex: 1 1 100%;
+            }
+
+            button {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+        }
+
+
+        .portfolio-section {
+            padding: 40px 20px;
+            max-width: 1700px;
+            margin: auto;
+        }
+
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, 350px);
+            gap: 20px;
+            justify-content: center;
+        }
+
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            width: 355px;
+            height: 300px;
+        }
+
+
+        .portfolio-item:hover {
+            transform: scale(1.03);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.7));
+            opacity: 0;
+            transition: 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: #fff;
+        }
+
+        .portfolio-item:hover .overlay {
+            opacity: 1;
+        }
+
+        .overlay h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .overlay p {
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .overlay a {
+            background-color: #3b82f6;
+            padding: 8px 16px;
+            border-radius: 25px;
+            color: #fff;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .overlay a:hover {
+            background-color: #2563eb;
+        }
+
+        @media screen and (max-width: 600px) {
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">PRAS<span>HANT</span></div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+        <nav id="menu">
+            <a href="index.html" class="active">Home</a>
+            <a href="about.html">About</a>
+            <a href="service.html">Services</a>
+            <a href="portfolio.html">Projects</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section class="portfolio-section">
+        <h2 style="text-align: center; margin-bottom: 30px;">My Projects</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <img src="Screenshot (18).png" alt="Project 1" />
+                <div class="overlay">
+                    <h3>Online Code Editor</h3>
+                    <p>HTML, CSS, JavaScript</p>
+                    <a href="file:///D:/my%20project/project_10/Delicious%20Restaurant/index.html"
+                        target="_blank">View</a>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="image.png" alt="Project 2" />
+                <div class="overlay">
+                    <h3>Task Manager App</h3>
+                    <p>React, Firebase</p>
+                    <a href="file:///D:/my%20project/project_03/yummy/index.html    " target="_blank">View</a>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="Screenshot (21).png" alt="Project 3" />
+                <div class="overlay">
+                    <h3>Portfolio Website</h3>
+                    <p>Responsive Web Design</p>
+                    <a href="file:///D:/my%20project/project_08/Keto/inde.html" target="_blank">View</a>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="portffolio.jpg" alt="Project 4" />
+                <div class="overlay">
+                    <h3>AI Chatbot UI</h3>
+                    <p>HTML + TailwindCSS</p>
+                    <a href="https://bootstrapmade.com/demo/eStore/" target="_blank">View</a>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="portffolio.jpg" alt="Project 4" />
+                <div class="overlay">
+                    <h3>AI Chatbot UI</h3>
+                    <p>HTML + TailwindCSS</p>
+                    <a href="https://bootstrapmade.com/demo/eStore/" target="_blank">View</a>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="portffolio.jpg" alt="Project 4" />
+                <div class="overlay">
+                    <h3>AI Chatbot UI</h3>
+                    <p>HTML + TailwindCSS</p>
+                    <a href="https://bootstrapmade.com/demo/eStore/" target="_blank">View</a>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="portffolio.jpg" alt="Project 4" />
+                <div class="overlay">
+                    <h3>AI Chatbot UI</h3>
+                    <p>HTML + TailwindCSS</p>
+                    <a href="https://bootstrapmade.com/demo/eStore/" target="_blank">View</a>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="portffolio.jpg" alt="Project 4" />
+                <div class="overlay">
+                    <h3>AI Chatbot UI</h3>
+                    <p>HTML + TailwindCSS</p>
+                    <a href="https://bootstrapmade.com/demo/eStore/" target="_blank">View</a>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="portffolio.jpg" alt="Project 4" />
+                <div class="overlay">
+                    <h3>AI Chatbot UI</h3>
+                    <p>HTML + TailwindCSS</p>
+                    <a href="https://bootstrapmade.com/demo/eStore/" target="_blank">View</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+</body>
+
+</html>

@@ -276,11 +276,11 @@
             <button class="menu-toggle" onclick="toggleMenu()">☰</button>
         </div>
         <nav id="menu" style="margin-top: -20px;">
-            <a href="index.html" class="active">Home</a>
+            <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="service.html">Services</a>
             <a href="portfolio.html">Projects</a>
-            <a href="contact.html">Contact</a>
+            <a href="contact.html" class="active">Contact</a>
         </nav>
     </header>
     <div class="container">
@@ -322,10 +322,6 @@
     </div>
 
     <script>
-        function toggleMenu() {
-            const navbar = document.getElementById('navbar');
-            navbar.classList.toggle('active');
-        }
         function toggleMenu() {
             const nav = document.getElementById("menu");
             nav.classList.toggle("active");
